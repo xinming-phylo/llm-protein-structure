@@ -7,6 +7,7 @@ in four formats -> results/dock[_pilot]/<model>.jsonl. Paid with --run.
 0.001 A), same cases as the main run -> results/dock/<model>.jsonl (appended beside the other formats).
 --full: the 44 new dimers, both chains as PDB with all heavy atoms, the rigid move (R, t) out, with the
 contact counts in --hints (default 0,4) -> results/dock_full/<model>.jsonl.
+--only=pdb:h4,...: only those format:contacts cases.
 
     uv run python scripts/probe/run_dock.py x --pilot
     uv run python scripts/probe/run_dock.py claude-opus-5-5,gpt-6.2-sol --pilot --run
@@ -101,6 +102,9 @@ WORKERS = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--workers
 if __name__ == "__main__":
     pilot = "--pilot" in sys.argv
     cs = cases(pilot)
+    only = next((a.split("=")[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
+    if only:  # only these format:hints cases, e.g. --only=pdb:h4
+        cs = [c for c in cs if f"{c['fmt']}:h{c['hints_n']}" in only]
     print(f"{len(cs)} prompts, {len({c['pdb'] for c in cs})} complexes, {probe.prompt_tokens(cs):,} prompt tokens (o200k)")
     if "--run" not in sys.argv:
         print(cs[4]["prompt"][:1800])

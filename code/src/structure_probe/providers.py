@@ -27,6 +27,7 @@ MODELS: dict[str, tuple[str, dict]] = {
     "gpt-6.2-sol-medium": ("openai_responses", {"id": "gpt-6.2-sol", "reasoning": {"effort": "medium"}}),
     "gpt-6.2-sol-high": ("openai_responses", {"id": "gpt-6.2-sol", "reasoning": {"effort": "high"}}),
     "gpt-6.2-astra": ("openai_responses", {"reasoning": {"effort": "low"}}),  # lowest it accepts
+    "gpt-6.3-astra": ("openai_responses", {"reasoning": {"effort": "low"}}),  # as 6.2 Astra
     "claude-sonnet-4-5-20250929": ("anthropic", {}),
     "claude-opus-4-5-20251101": ("anthropic", {}),  # no thinking unless asked
     "claude-opus-4-6": ("anthropic", {"output_config": {"effort": "low"}}),

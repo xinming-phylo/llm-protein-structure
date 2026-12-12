@@ -9,6 +9,10 @@ and Neon, Muse Spark 1.3, Kimi K3.1 Pro, and open models in raw-continuation mod
 low unless noted. The open models (DeepSeek V4.1 Flash, Qwen 3.8, MiniMax M3, Nemotron 3 Ultra, Kimi K3.1 Pro)
 were also run with the instruction in experiments 1 and 14. "New" structures were released after 2026-08-01, after every model's training cutoff.
 
+Added 2026-12-12, after publication: GPT-6.3 Astra (released 2026-12-11; training cutoff not published), low effort, in
+experiment 1 (PDB only, 90 proteins), the equivariance run (as filed and rotated; no text-edit control) and docking at four
+contacts (rewrite chain B in PDB, edit its frame row in a scene, give only R and t). Replies in `raw/{a,equivariance,dock,dock_pose}/gpt-6.3-astra.jsonl.gz`, scores appended to the same `tables/*/scored.tsv`.
+
 ## Findings in brief
 
 The write-up is the Phylo research post *LLMs can learn PDB files and 3D geometry* (Xinming Tu and

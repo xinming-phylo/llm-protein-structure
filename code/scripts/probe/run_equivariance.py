@@ -71,6 +71,9 @@ def cases() -> list[dict]:
 
 if __name__ == "__main__":
     cs = cases()
+    conds = next((a.split("=")[1].split(",") for a in sys.argv if a.startswith("--conds=")), None)
+    if conds:  # only these conditions, e.g. --conds=orig,rot
+        cs = [c for c in cs if c["cond"] in conds]
     print(f"{len(cs)} prompts, {len({c['pdb'] for c in cs})} structures, {probe.prompt_tokens(cs):,} prompt tokens (o200k)")
     if "--run" not in sys.argv:
         print(cs[1]["prompt"][:700])
